@@ -1,23 +1,20 @@
-# -*- coding: utf-8 -*-
-
 # django-xicon
 # xicon/conf.py
 
 
-from typing import Dict, List, Iterable
+from collections.abc import Iterable
 
 from appconf import AppConf
 from django.conf import settings
 
-
-__all__: List[str] = ["settings"]
+__all__: list[str] = ["settings"]
 
 
 class DjangoXIconAppConf(AppConf):
     """Django X Icon settings."""
 
-    FAVICONS: Iterable[Dict[str, str]] = getattr(settings, "XICON_FAVICONS", [])
-    APPLE_TOUCH_ICONS: Iterable[Dict[str, str]] = getattr(
+    FAVICONS: Iterable[dict[str, str]] = getattr(settings, "XICON_FAVICONS", [])
+    APPLE_TOUCH_ICONS: Iterable[dict[str, str]] = getattr(
         settings, "XICON_APPLE_TOUCH_ICONS", []
     )
     APPLE_TOUCH_ICON_MASK_ICON_SRC: str = getattr(
@@ -35,7 +32,7 @@ class DjangoXIconAppConf(AppConf):
     ANDROID_CHROME_THEME_COLOR: str = getattr(
         settings, "XICON_ANDROID_CHROME_THEME_COLOR", ""
     )
-    ANDROID_CHROME_ICONS: Iterable[Dict[str, str]] = getattr(
+    ANDROID_CHROME_ICONS: Iterable[dict[str, str]] = getattr(
         settings, "XICON_ANDROID_CHROME_ICONS", []
     )
     ANDROID_CHROME_NAME: str = getattr(settings, "XICON_ANDROID_CHROME_NAME", "")
@@ -53,7 +50,7 @@ class DjangoXIconAppConf(AppConf):
     MSAPPLICATION_TILE_COLOR: str = getattr(
         settings, "XICON_MSAPPLICATION_TILE_COLOR", ""
     )
-    MSAPPLICATION_TILES: Iterable[Dict[str, str]] = getattr(
+    MSAPPLICATION_TILES: Iterable[dict[str, str]] = getattr(
         settings, "XICON_MSAPPLICATION_TILES", []
     )
 

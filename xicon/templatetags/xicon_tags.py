@@ -1,25 +1,22 @@
-# -*- coding: utf-8 -*-
-
 # django-xicon
 # xicon/templatetags/xicon_tags.py
 
 
-from typing import Dict, List, Iterable
+from collections.abc import Iterable
 
 from django import template
 
 from xicon.conf import settings
 
-
-__all__: List[str] = [
-    "xicon_favicon",
-    "xicon_favicons",
-    "xicon_apple_touch_icon",
-    "xicon_apple_touch_icons",
-    "xicon_apple_touch_icon_mask_icon",
+__all__: list[str] = [
+    "xicon_android_chrome_theme_color",
     "xicon_apple_mobile_web_app_status_bar_style",
     "xicon_apple_mobile_web_app_title",
-    "xicon_android_chrome_theme_color",
+    "xicon_apple_touch_icon",
+    "xicon_apple_touch_icon_mask_icon",
+    "xicon_apple_touch_icons",
+    "xicon_favicon",
+    "xicon_favicons",
     "xicon_msapplication_name",
     "xicon_msapplication_tile_color",
     "xicon_mstile",
@@ -31,7 +28,7 @@ register = template.Library()
 
 
 @register.inclusion_tag("xicon/templatetags/xicon_favicon.html")
-def xicon_favicon(favicon: Dict[str, str]) -> Dict[str, Dict[str, str]]:
+def xicon_favicon(favicon: dict[str, str]) -> dict[str, dict[str, str]]:
     """
     Render classic favicon meta tag.
 
@@ -44,7 +41,7 @@ def xicon_favicon(favicon: Dict[str, str]) -> Dict[str, Dict[str, str]]:
 
 
 @register.inclusion_tag("xicon/templatetags/xicon_favicons.html")
-def xicon_favicons() -> Dict[str, Iterable[Dict[str, str]]]:
+def xicon_favicons() -> dict[str, Iterable[dict[str, str]]]:
     """
     Render classic favicon meta tags.
 
@@ -56,8 +53,8 @@ def xicon_favicons() -> Dict[str, Iterable[Dict[str, str]]]:
 
 @register.inclusion_tag("xicon/templatetags/xicon_apple_touch_icon.html")
 def xicon_apple_touch_icon(
-    apple_touch_icon: Dict[str, str],
-) -> Dict[str, Dict[str, str]]:
+    apple_touch_icon: dict[str, str],
+) -> dict[str, dict[str, str]]:
     """
     Render apple touch icon meta tag.
 
@@ -70,7 +67,7 @@ def xicon_apple_touch_icon(
 
 
 @register.inclusion_tag("xicon/templatetags/xicon_apple_touch_icons.html")
-def xicon_apple_touch_icons() -> Dict[str, Iterable[Dict[str, str]]]:
+def xicon_apple_touch_icons() -> dict[str, Iterable[dict[str, str]]]:
     """
     Render apple touch icon meta tags.
 
@@ -81,7 +78,7 @@ def xicon_apple_touch_icons() -> Dict[str, Iterable[Dict[str, str]]]:
 
 
 @register.inclusion_tag("xicon/templatetags/xicon_apple_touch_icon_mask_icon.html")
-def xicon_apple_touch_icon_mask_icon() -> Dict[str, str]:
+def xicon_apple_touch_icon_mask_icon() -> dict[str, str]:
     """
     Render apple touch icon mask icon meta tag.
 
@@ -97,7 +94,7 @@ def xicon_apple_touch_icon_mask_icon() -> Dict[str, str]:
 @register.inclusion_tag(
     "xicon/templatetags/xicon_apple_mobile_web_app_status_bar_style.html"
 )
-def xicon_apple_mobile_web_app_status_bar_style() -> Dict[str, str]:
+def xicon_apple_mobile_web_app_status_bar_style() -> dict[str, str]:
     """
     Render apple mobile web application status bar style color meta tag.
 
@@ -110,7 +107,7 @@ def xicon_apple_mobile_web_app_status_bar_style() -> Dict[str, str]:
 
 
 @register.inclusion_tag("xicon/templatetags/xicon_apple_mobile_web_app_title.html")
-def xicon_apple_mobile_web_app_title() -> Dict[str, str]:
+def xicon_apple_mobile_web_app_title() -> dict[str, str]:
     """
     Render apple mobile web application title meta tag.
 
@@ -123,7 +120,7 @@ def xicon_apple_mobile_web_app_title() -> Dict[str, str]:
 
 
 @register.inclusion_tag("xicon/templatetags/xicon_android_chrome_theme_color.html")
-def xicon_android_chrome_theme_color() -> Dict[str, str]:
+def xicon_android_chrome_theme_color() -> dict[str, str]:
     """
     Render android chrome theme color meta tag.
 
@@ -136,7 +133,7 @@ def xicon_android_chrome_theme_color() -> Dict[str, str]:
 
 
 @register.inclusion_tag("xicon/templatetags/xicon_msapplication_name.html")
-def xicon_msapplication_name() -> Dict[str, str]:
+def xicon_msapplication_name() -> dict[str, str]:
     """
     Render microsoft application name meta tag.
 
@@ -147,7 +144,7 @@ def xicon_msapplication_name() -> Dict[str, str]:
 
 
 @register.inclusion_tag("xicon/templatetags/xicon_msapplication_tile_color.html")
-def xicon_msapplication_tile_color() -> Dict[str, str]:
+def xicon_msapplication_tile_color() -> dict[str, str]:
     """
     Render microsoft application tile color meta tag.
 
@@ -158,7 +155,7 @@ def xicon_msapplication_tile_color() -> Dict[str, str]:
 
 
 @register.inclusion_tag("xicon/templatetags/xicon_mstile.html")
-def xicon_mstile(mstile: Dict[str, str]) -> Dict[str, Dict[str, str]]:
+def xicon_mstile(mstile: dict[str, str]) -> dict[str, dict[str, str]]:
     """
     Render msapplication tile meta tag.
 
@@ -171,7 +168,7 @@ def xicon_mstile(mstile: Dict[str, str]) -> Dict[str, Dict[str, str]]:
 
 
 @register.inclusion_tag("xicon/templatetags/xicon_mstiles.html")
-def xicon_mstiles() -> Dict[str, Iterable[Dict[str, str]]]:
+def xicon_mstiles() -> dict[str, Iterable[dict[str, str]]]:
     """
     Render msapplication tiles meta tags.
 

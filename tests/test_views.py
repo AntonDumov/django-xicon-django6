@@ -1,23 +1,19 @@
-# -*- coding: utf-8 -*-
-
 # django-xicon
 # tests/test_views.py
 
 
 import json
-from typing import Dict, List, Union
 
-from django.test import TestCase
-from django.shortcuts import resolve_url
-from django.test.utils import override_settings
 from django.http import HttpRequest, HttpResponse, JsonResponse
+from django.shortcuts import resolve_url
+from django.test import TestCase
+from django.test.utils import override_settings
 
 from xicon.views import android_chrome_manifest, msapplication_browserconfig
 
-
-__all__: List[str] = [
-    "MsapplicationBrowserconfigViewTest",
+__all__: list[str] = [
     "AndroidChromeManifestViewTest",
+    "MsapplicationBrowserconfigViewTest",
 ]
 
 
@@ -141,7 +137,7 @@ class AndroidChromeManifestViewTest(TestCase):
 
     def test_android_chrome_manifest__render(self) -> None:
         """Test view rendering result."""
-        expected: Dict[str, Union[str, List[Dict[str, str]]]] = {
+        expected: dict[str, str | list[dict[str, str]]] = {
             "name": "Django X Icon",
             "short_name": "XI",
             "icons": [
@@ -171,10 +167,8 @@ class AndroidChromeManifestViewTest(TestCase):
             "display": "fullscreen",
             "orientation": "portrait",
         }
-        response = self.client.get(
-            path=resolve_url(to="android-chrome-manifest")
-        )
-        result: Dict[str, Union[str, List[Dict[str, str]]]] = json.loads(
+        response = self.client.get(path=resolve_url(to="android-chrome-manifest"))
+        result: dict[str, str | list[dict[str, str]]] = json.loads(
             response.content.decode()
         )
 
@@ -183,7 +177,7 @@ class AndroidChromeManifestViewTest(TestCase):
     @override_settings(XICON_ANDROID_CHROME_THEME_COLOR="")
     def test_android_chrome_manifest__render__without_theme_color(self) -> None:
         """Test view rendering result without theme color setting."""
-        expected: Dict[str, Union[str, List[Dict[str, str]]]] = {
+        expected: dict[str, str | list[dict[str, str]]] = {
             "name": "Django X Icon",
             "short_name": "XI",
             "icons": [
@@ -212,10 +206,8 @@ class AndroidChromeManifestViewTest(TestCase):
             "display": "fullscreen",
             "orientation": "portrait",
         }
-        response = self.client.get(
-            path=resolve_url(to="android-chrome-manifest")
-        )
-        result: Dict[str, Union[str, List[Dict[str, str]]]] = json.loads(
+        response = self.client.get(path=resolve_url(to="android-chrome-manifest"))
+        result: dict[str, str | list[dict[str, str]]] = json.loads(
             response.content.decode()
         )
 
@@ -224,7 +216,7 @@ class AndroidChromeManifestViewTest(TestCase):
     @override_settings(XICON_ANDROID_CHROME_ICONS=[])
     def test_android_chrome_manifest__render__without_icons(self) -> None:
         """Test view rendering result without icons setting."""
-        expected: Dict[str, Union[str, List[Dict[str, str]]]] = {
+        expected: dict[str, str | list[dict[str, str]]] = {
             "name": "Django X Icon",
             "short_name": "XI",
             "theme_color": "#00ffff",
@@ -232,10 +224,8 @@ class AndroidChromeManifestViewTest(TestCase):
             "display": "fullscreen",
             "orientation": "portrait",
         }
-        response = self.client.get(
-            path=resolve_url(to="android-chrome-manifest")
-        )
-        result: Dict[str, Union[str, List[Dict[str, str]]]] = json.loads(
+        response = self.client.get(path=resolve_url(to="android-chrome-manifest"))
+        result: dict[str, str | list[dict[str, str]]] = json.loads(
             response.content.decode()
         )
 
@@ -244,7 +234,7 @@ class AndroidChromeManifestViewTest(TestCase):
     @override_settings(XICON_ANDROID_CHROME_NAME="")
     def test_android_chrome_manifest__render__without_name(self) -> None:
         """Test view rendering result without name setting."""
-        expected: Dict[str, Union[str, List[Dict[str, str]]]] = {
+        expected: dict[str, str | list[dict[str, str]]] = {
             "short_name": "XI",
             "icons": [
                 {
@@ -273,10 +263,8 @@ class AndroidChromeManifestViewTest(TestCase):
             "display": "fullscreen",
             "orientation": "portrait",
         }
-        response = self.client.get(
-            path=resolve_url(to="android-chrome-manifest")
-        )
-        result: Dict[str, Union[str, List[Dict[str, str]]]] = json.loads(
+        response = self.client.get(path=resolve_url(to="android-chrome-manifest"))
+        result: dict[str, str | list[dict[str, str]]] = json.loads(
             response.content.decode()
         )
 
@@ -285,7 +273,7 @@ class AndroidChromeManifestViewTest(TestCase):
     @override_settings(XICON_ANDROID_CHROME_SHORT_NAME="")
     def test_android_chrome_manifest__render__without_short_name(self) -> None:
         """Test view rendering result without short name setting."""
-        expected: Dict[str, Union[str, List[Dict[str, str]]]] = {
+        expected: dict[str, str | list[dict[str, str]]] = {
             "name": "Django X Icon",
             "icons": [
                 {
@@ -314,10 +302,8 @@ class AndroidChromeManifestViewTest(TestCase):
             "display": "fullscreen",
             "orientation": "portrait",
         }
-        response = self.client.get(
-            path=resolve_url(to="android-chrome-manifest")
-        )
-        result: Dict[str, Union[str, List[Dict[str, str]]]] = json.loads(
+        response = self.client.get(path=resolve_url(to="android-chrome-manifest"))
+        result: dict[str, str | list[dict[str, str]]] = json.loads(
             response.content.decode()
         )
 
@@ -326,7 +312,7 @@ class AndroidChromeManifestViewTest(TestCase):
     @override_settings(XICON_ANDROID_CHROME_BACKGROUND_COLOR="")
     def test_android_chrome_manifest__render__without_background_color(self) -> None:
         """Test view rendering result without background color setting."""
-        expected: Dict[str, Union[str, List[Dict[str, str]]]] = {
+        expected: dict[str, str | list[dict[str, str]]] = {
             "name": "Django X Icon",
             "short_name": "XI",
             "icons": [
@@ -355,10 +341,8 @@ class AndroidChromeManifestViewTest(TestCase):
             "display": "fullscreen",
             "orientation": "portrait",
         }
-        response = self.client.get(
-            path=resolve_url(to="android-chrome-manifest")
-        )
-        result: Dict[str, Union[str, List[Dict[str, str]]]] = json.loads(
+        response = self.client.get(path=resolve_url(to="android-chrome-manifest"))
+        result: dict[str, str | list[dict[str, str]]] = json.loads(
             response.content.decode()
         )
 
@@ -367,7 +351,7 @@ class AndroidChromeManifestViewTest(TestCase):
     @override_settings(XICON_ANDROID_CHROME_DISPLAY="")
     def test_android_chrome_manifest__render__without_display(self) -> None:
         """Test view rendering result without display setting."""
-        expected: Dict[str, Union[str, List[Dict[str, str]]]] = {
+        expected: dict[str, str | list[dict[str, str]]] = {
             "name": "Django X Icon",
             "short_name": "XI",
             "icons": [
@@ -396,10 +380,8 @@ class AndroidChromeManifestViewTest(TestCase):
             "background_color": "#00ffff",
             "orientation": "portrait",
         }
-        response = self.client.get(
-            path=resolve_url(to="android-chrome-manifest")
-        )
-        result: Dict[str, Union[str, List[Dict[str, str]]]] = json.loads(
+        response = self.client.get(path=resolve_url(to="android-chrome-manifest"))
+        result: dict[str, str | list[dict[str, str]]] = json.loads(
             response.content.decode()
         )
 
@@ -408,7 +390,7 @@ class AndroidChromeManifestViewTest(TestCase):
     @override_settings(XICON_ANDROID_CHROME_ORIENTATION="")
     def test_android_chrome_manifest__render__without_orientation(self) -> None:
         """Test view rendering result without orientation setting."""
-        expected: Dict[str, Union[str, List[Dict[str, str]]]] = {
+        expected: dict[str, str | list[dict[str, str]]] = {
             "name": "Django X Icon",
             "short_name": "XI",
             "icons": [
@@ -437,10 +419,8 @@ class AndroidChromeManifestViewTest(TestCase):
             "background_color": "#00ffff",
             "display": "fullscreen",
         }
-        response = self.client.get(
-            path=resolve_url(to="android-chrome-manifest")
-        )
-        result: Dict[str, Union[str, List[Dict[str, str]]]] = json.loads(
+        response = self.client.get(path=resolve_url(to="android-chrome-manifest"))
+        result: dict[str, str | list[dict[str, str]]] = json.loads(
             response.content.decode()
         )
 

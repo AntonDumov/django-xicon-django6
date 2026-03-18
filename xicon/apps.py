@@ -1,16 +1,11 @@
-# -*- coding: utf-8 -*-
-
 # django-xicon
 # xicon/apps.py
 
 
-from typing import List
-
 from django.apps import AppConfig
 from django.utils.translation import gettext_lazy as _
 
-
-__all__: List[str] = ["DjangoXIconConfig"]
+__all__: list[str] = ["DjangoXIconConfig"]
 
 
 class DjangoXIconConfig(AppConfig):

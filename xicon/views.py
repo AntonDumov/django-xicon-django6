@@ -1,21 +1,16 @@
-# -*- coding: utf-8 -*-
-
 # django-xicon
 # xicon/views.py
 
 
-from typing import Dict, List, Union
-
-from django.shortcuts import render
 from django.http import HttpRequest, HttpResponse, JsonResponse
+from django.shortcuts import render
 
 from xicon.conf import settings
 
+__all__: list[str] = ["android_chrome_manifest", "msapplication_browserconfig"]
 
-__all__: List[str] = ["android_chrome_manifest", "msapplication_browserconfig"]
 
-
-def android_chrome_manifest(request: HttpRequest) -> JsonResponse:  # noqa: CCR001
+def android_chrome_manifest(request: HttpRequest) -> JsonResponse:
     """
     Render android chrome manifest.json.
 
@@ -24,7 +19,7 @@ def android_chrome_manifest(request: HttpRequest) -> JsonResponse:  # noqa: CCR0
     :return: rendered manifest
     :rtype: JsonResponse
     """
-    manifest: Dict[str, Union[str, List[Dict[str, str]]]] = {}
+    manifest: dict[str, str | list[dict[str, str]]] = {}
 
     if settings.XICON_ANDROID_CHROME_NAME:
         manifest.update({"name": settings.XICON_ANDROID_CHROME_NAME})
@@ -61,7 +56,7 @@ def msapplication_browserconfig(request: HttpRequest) -> HttpResponse:
     :return: rendered browserconfig
     :rtype: HttpResponse
     """
-    context: Dict[str, Union[str, List[Dict[str, str]]]] = {
+    context: dict[str, str | list[dict[str, str]]] = {
         "XICON_MSAPPLICATION_TILE_COLOR": settings.XICON_MSAPPLICATION_TILE_COLOR,
         "XICON_MSAPPLICATION_TILES": settings.XICON_MSAPPLICATION_TILES,
     }

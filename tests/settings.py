@@ -1,14 +1,10 @@
-# -*- coding: utf-8 -*-
-
 # django-xicon
 # tests/settings.py
 
 
-import sys
 import pathlib
+import sys
 from random import SystemRandom
-from typing import Dict, List, Union
-
 
 # black magic to use imports from library code
 path = pathlib.Path(__file__).absolute()
@@ -24,12 +20,12 @@ SECRET_KEY: str = "".join(
 )
 
 # configure databases
-DATABASES: Dict[str, Dict[str, str]] = {
+DATABASES: dict[str, dict[str, str]] = {
     "default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}
 }
 
 # configure templates
-TEMPLATES: List[Dict[str, Union[str, List[str], bool, Dict[str, str]]]] = [
+TEMPLATES: list[dict[str, str | list[str] | bool | dict[str, str]]] = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
         "DIRS": [],
@@ -39,18 +35,18 @@ TEMPLATES: List[Dict[str, Union[str, List[str], bool, Dict[str, str]]]] = [
 ]
 
 
-INSTALLED_APPS: List[str] = ["xicon"]
+INSTALLED_APPS: list[str] = ["xicon"]
 
 # configure urls
 ROOT_URLCONF: str = "xicon.urls"
 
 # xicon settings
-XICON_FAVICONS: List[Dict[str, str]] = [
+XICON_FAVICONS: list[dict[str, str]] = [
     {"src": "favicon.ico", "type": "image/x-icon", "size": "16x16"},
     {"src": "favicon.png", "type": "image/png", "size": "32x32"},
     {"src": "favicon.svg", "type": "image/svg+xml"},
 ]
-XICON_APPLE_TOUCH_ICONS: List[Dict[str, str]] = [
+XICON_APPLE_TOUCH_ICONS: list[dict[str, str]] = [
     {"src": "apple-touch-icon.png"},
     {"src": "apple-touch-icon-57x57.png", "size": "57x57"},
     {"src": "apple-touch-icon-60x60.png", "size": "60x60"},
@@ -67,7 +63,7 @@ XICON_APPLE_TOUCH_ICON_MASK_ICON_COLOR: str = "#00ffff"
 XICON_APPLE_MOBILE_WEB_APP_STATUS_BAR_STYLE_COLOR: str = "default"
 XICON_APPLE_MOBILE_WEB_APP_TITLE: str = "Django X Icon"
 XICON_ANDROID_CHROME_THEME_COLOR: str = "#00ffff"
-XICON_ANDROID_CHROME_ICONS: List[Dict[str, str]] = [
+XICON_ANDROID_CHROME_ICONS: list[dict[str, str]] = [
     {"src": "android-chrome-64x64.png", "sizes": "64x64", "type": "image/png"},
     {"src": "android-chrome-128x128.png", "sizes": "128x128", "type": "image/png"},
     {"src": "android-chrome-192x192.png", "sizes": "192x192", "type": "image/png"},
@@ -80,7 +76,7 @@ XICON_ANDROID_CHROME_DISPLAY: str = "fullscreen"
 XICON_ANDROID_CHROME_ORIENTATION: str = "portrait"
 XICON_MSAPPLICATION_NAME: str = "Django X Icon"
 XICON_MSAPPLICATION_TILE_COLOR: str = "#00ffff"
-XICON_MSAPPLICATION_TILES: List[Dict[str, str]] = [
+XICON_MSAPPLICATION_TILES: list[dict[str, str]] = [
     {"src": "mstile-70x70.png", "name": "square70x70logo"},
     {"src": "mstile-150x150.png", "name": "square150x150logo"},
     {"src": "mstile-310x150.png", "name": "wide310x150logo"},

@@ -1,44 +1,41 @@
-# -*- coding: utf-8 -*-
-
 # django-xicon
 # tests/templatetags/test_xicon_tags.py
 
 
-from typing import Dict, List, Iterable
+from collections.abc import Iterable
 
-from django.test import TestCase
 from django.template import Context, Template
+from django.test import TestCase
 from django.test.utils import override_settings
 
 from xicon.templatetags.xicon_tags import (
-    xicon_mstile,
-    xicon_favicon,
-    xicon_mstiles,
-    xicon_favicons,
+    xicon_android_chrome_theme_color,
+    xicon_apple_mobile_web_app_status_bar_style,
+    xicon_apple_mobile_web_app_title,
     xicon_apple_touch_icon,
+    xicon_apple_touch_icon_mask_icon,
     xicon_apple_touch_icons,
+    xicon_favicon,
+    xicon_favicons,
     xicon_msapplication_name,
     xicon_msapplication_tile_color,
-    xicon_android_chrome_theme_color,
-    xicon_apple_mobile_web_app_title,
-    xicon_apple_touch_icon_mask_icon,
-    xicon_apple_mobile_web_app_status_bar_style,
+    xicon_mstile,
+    xicon_mstiles,
 )
 
-
-__all__: List[str] = [
-    "XiconFaviconTemplatetagTest",
-    "XiconFaviconsTemplatetagTest",
+__all__: list[str] = [
+    "XiconAndroidChromeThemeColorTemplatetagTest",
+    "XiconAppleMobileWebAppStatusBarStyleTemplatetagTest",
+    "XiconAppleMobileWebAppTitleTemplatetagTest",
     "XiconAppleTouchIconTemplatetagTest",
     "XiconAppleTouchIconsTemplatetagTest",
     "XiconAppleTouchMaskIconTemplatetagTest",
-    "XiconAppleMobileWebAppStatusBarStyleTemplatetagTest",
-    "XiconAppleMobileWebAppTitleTemplatetagTest",
-    "XiconAndroidChromeThemeColorTemplatetagTest",
-    "XiconMsapplicationNameTemplatetagTest",
-    "XiconMsapplicationTileColorTemplatetagTest",
+    "XiconFaviconTemplatetagTest",
+    "XiconFaviconsTemplatetagTest",
     "XiconMsTileTemplatetagTest",
     "XiconMsTilesTemplatetagTest",
+    "XiconMsapplicationNameTemplatetagTest",
+    "XiconMsapplicationTileColorTemplatetagTest",
 ]
 
 
@@ -47,14 +44,14 @@ class XiconFaviconTemplatetagTest(TestCase):
 
     def test_xicon_favicon__return(self) -> None:
         """Test templatetag returning value."""
-        result: Dict[str, Dict[str, str]] = xicon_favicon(
+        result: dict[str, dict[str, str]] = xicon_favicon(
             favicon={
                 "src": "favicon.ico",
                 "type": "image/x-icon",
                 "size": "16x16",
             }
         )
-        expected: Dict[str, Dict[str, str]] = {
+        expected: dict[str, dict[str, str]] = {
             "XICON_FAVICON": {
                 "src": "favicon.ico",
                 "type": "image/x-icon",
@@ -114,8 +111,8 @@ class XiconFaviconsTemplatetagTest(TestCase):
 
     def test_xicon_favicons__return(self) -> None:
         """Test templatetag returning value."""
-        result: Dict[str, Iterable[Dict[str, str]]] = xicon_favicons()
-        expected: Dict[str, List[Dict[str, str]]] = {
+        result: dict[str, Iterable[dict[str, str]]] = xicon_favicons()
+        expected: dict[str, list[dict[str, str]]] = {
             "XICON_FAVICONS": [
                 {"src": "favicon.ico", "type": "image/x-icon", "size": "16x16"},
                 {"src": "favicon.png", "type": "image/png", "size": "32x32"},
@@ -163,13 +160,13 @@ class XiconAppleTouchIconTemplatetagTest(TestCase):
 
     def test_xicon_apple_touch_icon__return(self) -> None:
         """Test templatetag returning value."""
-        result: Dict[str, Dict[str, str]] = xicon_apple_touch_icon(
+        result: dict[str, dict[str, str]] = xicon_apple_touch_icon(
             apple_touch_icon={
                 "src": "apple-touch-icon-57x57.png",
                 "size": "57x57",
             }
         )
-        expected: Dict[str, Dict[str, str]] = {
+        expected: dict[str, dict[str, str]] = {
             "XICON_APPLE_TOUCH_ICON": {
                 "src": "apple-touch-icon-57x57.png",
                 "size": "57x57",
@@ -202,7 +199,7 @@ class XiconAppleTouchIconTemplatetagTest(TestCase):
 
     def test_xicon_apple_touch_icon__render__without_size(self) -> None:
         """Test templatetag rendering result for icon without size."""
-        apple_touch_icon: Dict[str, str] = {"src": "apple-touch-icon.png"}
+        apple_touch_icon: dict[str, str] = {"src": "apple-touch-icon.png"}
         context: Context = Context({"XICON_APPLE_TOUCH_ICON": apple_touch_icon})
         template: Template = Template(
             """
@@ -221,8 +218,8 @@ class XiconAppleTouchIconsTemplatetagTest(TestCase):
 
     def test_xicon_apple_touch_icons__return(self) -> None:
         """Test templatetag returning value."""
-        result: Dict[str, Iterable[Dict[str, str]]] = xicon_apple_touch_icons()
-        expected: Dict[str, List[Dict[str, str]]] = {
+        result: dict[str, Iterable[dict[str, str]]] = xicon_apple_touch_icons()
+        expected: dict[str, list[dict[str, str]]] = {
             "XICON_APPLE_TOUCH_ICONS": [
                 {"src": "apple-touch-icon.png"},
                 {"src": "apple-touch-icon-57x57.png", "size": "57x57"},
@@ -284,8 +281,8 @@ class XiconAppleTouchMaskIconTemplatetagTest(TestCase):
 
     def test_xicon_xicon_apple_touch_icon_mask_icon__return(self) -> None:
         """Test templatetag returning value."""
-        result: Dict[str, str] = xicon_apple_touch_icon_mask_icon()
-        expected: Dict[str, str] = {
+        result: dict[str, str] = xicon_apple_touch_icon_mask_icon()
+        expected: dict[str, str] = {
             "XICON_APPLE_TOUCH_ICON_MASK_ICON_SRC": "apple-touch-icon.png",
             "XICON_APPLE_TOUCH_ICON_MASK_ICON_COLOR": "#00ffff",
         }
@@ -344,8 +341,8 @@ class XiconAppleMobileWebAppStatusBarStyleTemplatetagTest(TestCase):
 
     def test_xicon_apple_mobile_web_app_status_bar_style__return(self) -> None:
         """Test templatetag returning value."""
-        result: Dict[str, str] = xicon_apple_mobile_web_app_status_bar_style()
-        expected: Dict[str, str] = {
+        result: dict[str, str] = xicon_apple_mobile_web_app_status_bar_style()
+        expected: dict[str, str] = {
             "XICON_APPLE_MOBILE_WEB_APP_STATUS_BAR_STYLE_COLOR": "default"
         }
 
@@ -387,8 +384,8 @@ class XiconAppleMobileWebAppTitleTemplatetagTest(TestCase):
 
     def test_xicon_apple_mobile_web_app_title__return(self) -> None:
         """Test templatetag returning value."""
-        result: Dict[str, str] = xicon_apple_mobile_web_app_title()
-        expected: Dict[str, str] = {"XICON_APPLE_MOBILE_WEB_APP_TITLE": "Django X Icon"}
+        result: dict[str, str] = xicon_apple_mobile_web_app_title()
+        expected: dict[str, str] = {"XICON_APPLE_MOBILE_WEB_APP_TITLE": "Django X Icon"}
 
         self.assertIsInstance(obj=result, cls=dict)
         self.assertDictEqual(d1=result, d2=expected)
@@ -428,8 +425,8 @@ class XiconAndroidChromeThemeColorTemplatetagTest(TestCase):
 
     def test_xicon_android_chrome_theme_color__return(self) -> None:
         """Test templatetag returning value."""
-        result: Dict[str, str] = xicon_android_chrome_theme_color()
-        expected: Dict[str, str] = {"XICON_ANDROID_CHROME_THEME_COLOR": "#00ffff"}
+        result: dict[str, str] = xicon_android_chrome_theme_color()
+        expected: dict[str, str] = {"XICON_ANDROID_CHROME_THEME_COLOR": "#00ffff"}
 
         self.assertIsInstance(obj=result, cls=dict)
         self.assertDictEqual(d1=result, d2=expected)
@@ -467,8 +464,8 @@ class XiconMsapplicationNameTemplatetagTest(TestCase):
 
     def test_xicon_msapplication_name__return(self) -> None:
         """Test templatetag returning value."""
-        result: Dict[str, str] = xicon_msapplication_name()
-        expected: Dict[str, str] = {"XICON_MSAPPLICATION_NAME": "Django X Icon"}
+        result: dict[str, str] = xicon_msapplication_name()
+        expected: dict[str, str] = {"XICON_MSAPPLICATION_NAME": "Django X Icon"}
 
         self.assertIsInstance(obj=result, cls=dict)
         self.assertDictEqual(d1=result, d2=expected)
@@ -506,8 +503,8 @@ class XiconMsapplicationTileColorTemplatetagTest(TestCase):
 
     def test_xicon_msapplication_tile_color__return(self) -> None:
         """Test templatetag returning value."""
-        result: Dict[str, str] = xicon_msapplication_tile_color()
-        expected: Dict[str, str] = {"XICON_MSAPPLICATION_TILE_COLOR": "#00ffff"}
+        result: dict[str, str] = xicon_msapplication_tile_color()
+        expected: dict[str, str] = {"XICON_MSAPPLICATION_TILE_COLOR": "#00ffff"}
 
         self.assertIsInstance(obj=result, cls=dict)
         self.assertDictEqual(d1=result, d2=expected)
@@ -545,13 +542,13 @@ class XiconMsTileTemplatetagTest(TestCase):
 
     def test_xicon_mstile__return(self) -> None:
         """Test templatetag returning value."""
-        result: Dict[str, Dict[str, str]] = xicon_mstile(
+        result: dict[str, dict[str, str]] = xicon_mstile(
             mstile={
                 "src": "mstile-150x150.png",
                 "name": "square150x150logo",
             }
         )
-        expected: Dict[str, Dict[str, str]] = {
+        expected: dict[str, dict[str, str]] = {
             "XICON_MSTILE": {
                 "src": "mstile-150x150.png",
                 "name": "square150x150logo",
@@ -590,8 +587,8 @@ class XiconMsTilesTemplatetagTest(TestCase):
 
     def test_xicon_mstiles__return(self) -> None:
         """Test templatetag returning value."""
-        result: Dict[str, Iterable[Dict[str, str]]] = xicon_mstiles()
-        expected: Dict[str, List[Dict[str, str]]] = {
+        result: dict[str, Iterable[dict[str, str]]] = xicon_mstiles()
+        expected: dict[str, list[dict[str, str]]] = {
             "XICON_MSAPPLICATION_TILES": [
                 {"src": "mstile-70x70.png", "name": "square70x70logo"},
                 {"src": "mstile-150x150.png", "name": "square150x150logo"},
