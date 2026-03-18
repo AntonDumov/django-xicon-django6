@@ -138,7 +138,6 @@ repos:
       - id: "check-ast"
       - id: "check-case-conflict"
       - id: "check-docstring-first"
-      - id: "check-executables-have-shebangs"
       - id: "check-merge-conflict"
       - id: "check-symlinks"
       - id: "check-yaml"

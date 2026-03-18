@@ -56,7 +56,7 @@ def xicon_favicons() -> Dict[str, Iterable[Dict[str, str]]]:
 
 @register.inclusion_tag("xicon/templatetags/xicon_apple_touch_icon.html")
 def xicon_apple_touch_icon(
-    apple_touch_icon: Dict[str, str]
+    apple_touch_icon: Dict[str, str],
 ) -> Dict[str, Dict[str, str]]:
     """
     Render apple touch icon meta tag.
